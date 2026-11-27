@@ -5,5 +5,5 @@ export const proxy = withAuth({
 })
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/day/:path*', '/quiz/:path*', '/qna/:path*', '/admin/:path*'],
+  matcher: ['/dashboard/:path*', '/day/:path*', '/quiz/:path*', '/qna/:path*', '/recordings/:path*', '/admin/:path*'],
 }

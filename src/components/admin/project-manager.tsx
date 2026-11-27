@@ -47,12 +47,12 @@ export function ProjectManager({ projects }: { projects: Project[] }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setOpen(false)}>
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl" onClick={e => e.stopPropagation()}>
             <div className="mb-1 flex items-center justify-between">
-              <h2 className="font-bold text-zinc-900">Q&amp;A projects</h2>
+              <h2 className="font-bold text-zinc-900">Projects</h2>
               <button onClick={() => setOpen(false)} aria-label="Close" className="text-zinc-400 transition-colors hover:text-zinc-600">
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <p className="mb-4 text-sm text-zinc-500">Employees pick one of these when they post a question.</p>
+            <p className="mb-4 text-sm text-zinc-500">Used to tag Q&amp;A questions and call recordings.</p>
 
             <form onSubmit={add} className="flex gap-2">
               <input
