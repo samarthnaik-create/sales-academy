@@ -5,7 +5,7 @@ import { connectDB } from '@/lib/mongoose'
 import { Recording, RecordingListen } from '@/models/Recording'
 import { Project } from '@/models/Project'
 import { User } from '@/models/User'
-import { blobConfigured, type RecordingItem } from '@/lib/recordings'
+import { blobConfigured, blobUploadMode, type RecordingItem } from '@/lib/recordings'
 import { PageHeader, bandButtonGhost } from '@/components/ui/page-header'
 import { RecordingManager } from '@/components/admin/recording-manager'
 import Link from 'next/link'
@@ -49,6 +49,7 @@ export default async function AdminRecordingsPage() {
         employees={employees.map(e => ({ id: String(e._id), name: e.name as string }))}
         projects={projects.map(p => p.name)}
         storageReady={blobConfigured()}
+        uploadMode={blobUploadMode()}
       />
     </div>
   )

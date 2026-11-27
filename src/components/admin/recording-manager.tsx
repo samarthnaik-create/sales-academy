@@ -1,7 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { upload } from '@vercel/blob/client'
+import { upload, uploadPresigned } from '@vercel/blob/client'
 import { AlertTriangle, CheckCircle2, ChevronDown, FileAudio, Headphones, Pencil, Plus, Trash2, X, XCircle } from 'lucide-react'
 import { OTHERS_PROJECT, projectOptions } from '@/lib/qna'
 import { RECORDING_KINDS, RECORDING_MAX_BYTES, RECORDING_PREFIX, formatDuration, type RecordingItem, type RecordingKind } from '@/lib/recordings'
@@ -24,8 +24,9 @@ function probeAudio(file: File): Promise<number> {
   })
 }
 
-function RecordingForm({ initial, kind, projects, onClose, onSaved }: {
+function RecordingForm({ initial, kind, projects, uploadMode, onClose, onSaved }: {
   initial?: RecordingItem
+  uploadMode: 'token' | 'presigned'
   kind: RecordingKind
   projects: string[]
   onClose: () => void
@@ -68,7 +69,8 @@ function RecordingForm({ initial, kind, projects, onClose, onSaved }: {
       if (file) {
         setProgress(0)
         const safeName = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-')
-        const blob = await upload(`${RECORDING_PREFIX}${safeName}`, file, {
+        const send = uploadMode === 'presigned' ? uploadPresigned : upload
+        const blob = await send(`${RECORDING_PREFIX}${safeName}`, file, {
           access: 'private',
           handleUploadUrl: '/api/admin/recordings/upload',
           contentType: file.type,
@@ -200,12 +202,13 @@ function Listeners({ heard, employees }: { heard: string[]; employees: Employee[
   )
 }
 
-export function RecordingManager({ items, heardBy, employees, projects, storageReady }: {
+export function RecordingManager({ items, heardBy, employees, projects, storageReady, uploadMode }: {
   items: RecordingItem[]
   heardBy: Record<string, string[]>
   employees: Employee[]
   projects: string[]
   storageReady: boolean
+  uploadMode: 'token' | 'presigned'
 }) {
   const router = useRouter()
   const [tab, setTab] = useState<RecordingKind>('do')
@@ -284,6 +287,7 @@ export function RecordingManager({ items, heardBy, employees, projects, storageR
           initial={editing === 'new' ? undefined : editing}
           kind={tab}
           projects={projects}
+          uploadMode={uploadMode}
           onClose={() => setEditing(null)}
           onSaved={() => { setEditing(null); router.refresh() }}
         />

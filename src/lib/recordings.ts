@@ -19,8 +19,12 @@ export const RECORDING_MAX_BYTES = 100 * 1024 * 1024 // 100 MB
 export const RECORDING_PREFIX = 'recordings/'
 export const LISTENED_FRACTION = 0.9 // counts as listened once 90% has been played
 
-// Recording storage (Vercel Blob) is connected: the store's token is set
-export const blobConfigured = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN)
+// Recording storage (Vercel Blob) is connected. Newer stores give BLOB_STORE_ID
+// (signed in via Vercel OIDC); older ones give BLOB_READ_WRITE_TOKEN.
+export const blobConfigured = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID)
+
+// Which browser upload method the store supports
+export const blobUploadMode = (): 'token' | 'presigned' => (process.env.BLOB_READ_WRITE_TOKEN ? 'token' : 'presigned')
 
 export interface RecordingItem {
   id: string
