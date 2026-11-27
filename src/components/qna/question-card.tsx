@@ -1,7 +1,10 @@
 import { Lock, MessageCircleReply, Clock, EyeOff, FolderOpen } from 'lucide-react'
 import type { QnaItem } from '@/lib/qna'
 
-const when = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
+// e.g. "27 Nov 2026, 3:45 pm" in India time
+const when = (iso: string) => new Date(iso).toLocaleString('en-IN', {
+  day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata',
+})
 
 export function QnaImages({ ids }: { ids: string[] }) {
   if (!ids.length) return null
