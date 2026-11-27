@@ -4,15 +4,21 @@ import { requireAdmin } from '@/lib/auth'
 import { connectDB } from '@/lib/mongoose'
 import { Question } from '@/models/Question'
 import { User } from '@/models/User'
+import { Project } from '@/models/Project'
 import type { QnaItem } from '@/lib/qna'
 import { PageHeader } from '@/components/ui/page-header'
 import { QnaAdmin } from '@/components/admin/qna-admin'
+import { ProjectManager } from '@/components/admin/project-manager'
 
 export default async function AdminQnaPage() {
   await requireAdmin()
   await connectDB()
 
-  const docs = await Question.find().sort({ createdAt: -1 }).limit(500).lean()
+  const [docs, projectDocs] = await Promise.all([
+    Question.find().sort({ createdAt: -1 }).limit(500).lean(),
+    Project.find({}, { name: 1 }).sort({ name: 1 }).lean(),
+  ])
+  const projects = projectDocs.map(p => ({ id: String(p._id), name: p.name as string }))
   const names = Object.fromEntries(
     (await User.find({ _id: { $in: [...new Set(docs.map(d => String(d.userId)))] } }, { name: 1 }).lean())
       .map(u => [String(u._id), u.name as string]),
@@ -21,6 +27,7 @@ export default async function AdminQnaPage() {
   const items: QnaItem[] = docs.map(d => ({
     id: String(d._id),
     text: d.text,
+    project: d.project || 'Others',
     images: (d.images ?? []).map(String),
     asker: names[String(d.userId)] ?? 'Removed employee',
     mine: false,
@@ -39,8 +46,9 @@ export default async function AdminQnaPage() {
         subtitle={waiting
           ? `${waiting} question${waiting === 1 ? '' : 's'} waiting for your reply. Employees see a question only after you answer it.`
           : 'All caught up. Employees see a question only after you answer it.'}
+        actions={<ProjectManager projects={projects} />}
       />
-      <QnaAdmin items={items} />
+      <QnaAdmin items={items} projects={projects.map(p => p.name)} />
     </div>
   )
 }

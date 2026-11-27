@@ -5,6 +5,7 @@ import mongoose, { Schema, Document } from 'mongoose'
 export interface IQuestion extends Document {
   userId: mongoose.Types.ObjectId
   text: string
+  project: string // project name at the time of asking ("Others" if none fits)
   anonymous: boolean // hide the asker's name from other employees (admins always see it)
   images: mongoose.Types.ObjectId[] // QuestionImage ids
   answer?: string
@@ -17,6 +18,7 @@ export interface IQuestion extends Document {
 const QuestionSchema = new Schema<IQuestion>({
   userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
   text: { type: String, required: true },
+  project: { type: String, default: 'Others' },
   anonymous: { type: Boolean, default: false },
   images: { type: [{ type: Schema.Types.ObjectId, ref: 'QuestionImage' }], default: [] },
   answer: String,

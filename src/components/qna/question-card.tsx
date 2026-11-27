@@ -1,4 +1,4 @@
-import { Lock, MessageCircleReply, Clock, EyeOff } from 'lucide-react'
+import { Lock, MessageCircleReply, Clock, EyeOff, FolderOpen } from 'lucide-react'
 import type { QnaItem } from '@/lib/qna'
 
 const when = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
@@ -28,6 +28,7 @@ export function QuestionCard({ q, actions, children, showRealName }: {
     <article className="rounded-2xl border border-zinc-200 bg-white p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500">
+          <span className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2 py-0.5 font-medium text-red-900"><FolderOpen className="h-3 w-3" /> {q.project}</span>
           <span className="font-semibold text-zinc-800">{q.asker}</span>
           {q.anonymous && (showRealName || q.mine) && (
             <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2 py-0.5 text-zinc-600"><EyeOff className="h-3 w-3" /> Anonymous to others</span>

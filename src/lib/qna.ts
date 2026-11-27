@@ -4,6 +4,7 @@ export const QNA_MAX_IMAGES = 3
 export const QNA_MAX_IMAGE_BYTES = 1_500_000 // after in-browser compression
 export const QNA_MAX_TEXT = 3000
 export const QNA_MAX_PENDING = 10 // unanswered questions one employee may have open
+export const OTHERS_PROJECT = 'Others' // always offered, after the admin's projects
 
 // The image's real type, from its first bytes (never trust the browser's label)
 export function sniffImage(buf: Buffer): string | null {
@@ -22,6 +23,7 @@ export function visibleTo(userId: string | mongoose.Types.ObjectId) {
 export interface QnaItem {
   id: string
   text: string
+  project: string
   images: string[]
   asker: string // display name as the viewer should see it
   mine: boolean
@@ -30,4 +32,10 @@ export interface QnaItem {
   answeredAt: string | null
   isPrivate: boolean
   createdAt: string
+}
+
+// Project filter options: the admin's list, any older names still on questions, then Others
+export function projectOptions(projects: string[], items: { project: string }[]) {
+  const extra = items.map(q => q.project).filter(p => p !== OTHERS_PROJECT && !projects.includes(p))
+  return [...projects, ...[...new Set(extra)].sort(), OTHERS_PROJECT]
 }

@@ -77,13 +77,13 @@ export function announcementEmail(name: string, title: string, body: string | un
   }
 }
 
-export function newQuestionEmail(adminName: string, askerName: string, anonymous: boolean, text: string, link: string) {
+export function newQuestionEmail(adminName: string, askerName: string, anonymous: boolean, project: string, text: string, link: string) {
   const preview = text.length > 600 ? text.slice(0, 600) + '…' : text
   return {
-    subject: `New question from ${askerName}`,
+    subject: `New question from ${askerName} (${project})`,
     html: layout(
       'New question in Q&A', '#991b1b',
-      `<p>Hi ${esc(adminName)},</p><p><strong>${esc(askerName)}</strong> posted a question${anonymous ? ' (anonymously, so other employees will not see their name)' : ''}:</p>`
+      `<p>Hi ${esc(adminName)},</p><p><strong>${esc(askerName)}</strong> posted a question about <strong>${esc(project)}</strong>${anonymous ? ' (anonymously, so other employees will not see their name)' : ''}:</p>`
       + `<blockquote style="margin:0;padding:10px 14px;background:#f4f4f5;border-left:3px solid #991b1b;border-radius:4px">${esc(preview).replace(/\r?\n/g, '<br>')}</blockquote>`
       + `<p style="color:#71717a">Other employees see it once you reply.</p>`,
       link, 'Reply in Sales Academy', ''),

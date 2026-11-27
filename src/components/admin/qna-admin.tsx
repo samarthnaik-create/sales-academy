@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { MessagesSquare, Pencil, Search, Send, Trash2 } from 'lucide-react'
 import type { QnaItem } from '@/lib/qna'
-import { QNA_MAX_TEXT } from '@/lib/qna'
+import { QNA_MAX_TEXT, projectOptions } from '@/lib/qna'
 import { QuestionCard } from '@/components/qna/question-card'
 
 type Tab = 'waiting' | 'answered'
@@ -60,19 +60,20 @@ function ReplyForm({ q, onDone, onCancel }: { q: QnaItem; onDone: () => void; on
   )
 }
 
-export function QnaAdmin({ items }: { items: QnaItem[] }) {
+export function QnaAdmin({ items, projects }: { items: QnaItem[]; projects: string[] }) {
   const router = useRouter()
   const waiting = items.filter(q => !q.answer)
   const answered = items.filter(q => q.answer).sort((a, b) => (b.answeredAt ?? '').localeCompare(a.answeredAt ?? ''))
   const [tab, setTab] = useState<Tab>(waiting.length ? 'waiting' : 'answered')
   const [editing, setEditing] = useState<string | null>(null)
   const [search, setSearch] = useState('')
+  const [filter, setFilter] = useState('')
 
   const list = tab === 'waiting' ? [...waiting].reverse() : answered // oldest waiting first
   const term = search.trim().toLowerCase()
-  const shown = term
-    ? list.filter(q => [q.text, q.answer ?? '', q.asker].some(s => s.toLowerCase().includes(term)))
-    : list
+  const shown = list
+    .filter(q => !filter || q.project === filter)
+    .filter(q => !term || [q.text, q.answer ?? '', q.asker].some(s => s.toLowerCase().includes(term)))
 
   async function remove(q: QnaItem) {
     if (!confirm(`Delete this question from ${q.asker}? It will be removed for everyone.`)) return
@@ -97,16 +98,22 @@ export function QnaAdmin({ items }: { items: QnaItem[] }) {
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2">
-          <Search className="h-4 w-4 shrink-0 text-zinc-400" />
-          <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search questions or names" className="w-56 bg-transparent text-sm focus:outline-none" />
+        <div className="flex flex-wrap items-center gap-2">
+          <select value={filter} onChange={e => setFilter(e.target.value)} aria-label="Filter by project" className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm focus:border-transparent focus:outline-none focus:ring-2 focus:ring-red-800/30">
+            <option value="">All projects</option>
+            {projectOptions(projects, items).map(p => <option key={p} value={p}>{p}</option>)}
+          </select>
+          <div className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2">
+            <Search className="h-4 w-4 shrink-0 text-zinc-400" />
+            <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search questions or names" className="w-56 bg-transparent text-sm focus:outline-none" />
+          </div>
         </div>
       </div>
 
       {shown.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-5 py-12 text-center text-sm text-zinc-400">
           <MessagesSquare className="mx-auto mb-2 h-8 w-8 text-zinc-200" />
-          {search ? 'No questions match your search' : tab === 'waiting' ? 'No questions waiting. All caught up!' : 'No answered questions yet'}
+          {search || filter ? 'No questions match' : tab === 'waiting' ? 'No questions waiting. All caught up!' : 'No answered questions yet'}
         </div>
       ) : (
         <div className="grid items-start gap-4 lg:grid-cols-2">
