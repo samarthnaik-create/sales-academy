@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { signOut } from 'next-auth/react'
-import { BookOpen, LayoutDashboard, Users, LogOut, ShieldCheck, BarChart2, Megaphone, MessagesSquare, Headphones } from 'lucide-react'
+import { BookOpen, LayoutDashboard, Users, LogOut, ShieldCheck, BarChart2, Megaphone, MessagesSquare, Headphones, FolderOpen } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface SidebarProps {
@@ -29,6 +29,7 @@ export function Sidebar({ userName, role, qnaWaiting = 0 }: SidebarProps) {
     { href: '/admin/announcements', icon: Megaphone, label: 'Announcements' },
     { href: '/admin/qna', icon: MessagesSquare, label: 'Q&A', badge: qnaWaiting },
     { href: '/admin/recordings', icon: Headphones, label: 'Recordings' },
+    { href: '/admin/projects', icon: FolderOpen, label: 'Projects' },
   ]
 
   const links: { href: string; icon: typeof LayoutDashboard; label: string; badge?: number }[] = role === 'admin' ? adminLinks : employeeLinks

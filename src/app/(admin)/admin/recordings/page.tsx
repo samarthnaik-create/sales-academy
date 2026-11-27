@@ -6,9 +6,10 @@ import { Recording, RecordingListen } from '@/models/Recording'
 import { Project } from '@/models/Project'
 import { User } from '@/models/User'
 import { blobConfigured, type RecordingItem } from '@/lib/recordings'
-import { PageHeader } from '@/components/ui/page-header'
+import { PageHeader, bandButtonGhost } from '@/components/ui/page-header'
 import { RecordingManager } from '@/components/admin/recording-manager'
-import { ProjectManager } from '@/components/admin/project-manager'
+import Link from 'next/link'
+import { FolderOpen } from 'lucide-react'
 
 export default async function AdminRecordingsPage() {
   await requireAdmin()
@@ -40,7 +41,7 @@ export default async function AdminRecordingsPage() {
       <PageHeader
         title="Recordings"
         subtitle="Example calls for employees: what to do, and what not to do, each with your notes."
-        actions={<ProjectManager projects={projects} />}
+        actions={<Link href="/admin/projects" className={bandButtonGhost}><FolderOpen className="h-4 w-4" /> Projects ({projects.length})</Link>}
       />
       <RecordingManager
         items={items}

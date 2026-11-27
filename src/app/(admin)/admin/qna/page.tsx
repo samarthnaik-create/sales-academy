@@ -6,9 +6,10 @@ import { Question } from '@/models/Question'
 import { User } from '@/models/User'
 import { Project } from '@/models/Project'
 import type { QnaItem } from '@/lib/qna'
-import { PageHeader } from '@/components/ui/page-header'
+import { PageHeader, bandButtonGhost } from '@/components/ui/page-header'
 import { QnaAdmin } from '@/components/admin/qna-admin'
-import { ProjectManager } from '@/components/admin/project-manager'
+import Link from 'next/link'
+import { FolderOpen } from 'lucide-react'
 
 export default async function AdminQnaPage() {
   await requireAdmin()
@@ -46,7 +47,7 @@ export default async function AdminQnaPage() {
         subtitle={waiting
           ? `${waiting} question${waiting === 1 ? '' : 's'} waiting for your reply. Employees see a question only after you answer it.`
           : 'All caught up. Employees see a question only after you answer it.'}
-        actions={<ProjectManager projects={projects} />}
+        actions={<Link href="/admin/projects" className={bandButtonGhost}><FolderOpen className="h-4 w-4" /> Projects ({projects.length})</Link>}
       />
       <QnaAdmin items={items} projects={projects.map(p => p.name)} />
     </div>
