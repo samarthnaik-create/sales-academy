@@ -122,18 +122,18 @@ export default async function DashboardPage() {
       {/* Quiz deadline */}
       {!allDone && quizWindow.deadline && nextDay && (
         quizWindow.overdueMs > 0 ? (
-          <Link href={`/day/${nextDay}`} className="flex items-start gap-3 rounded-xl border border-red-100 bg-white px-4 py-3 transition-colors hover:bg-red-50/50">
+          <Link href={`/chapter/${nextDay}`} className="flex items-start gap-3 rounded-xl border border-red-100 bg-white px-4 py-3 transition-colors hover:bg-red-50/50">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
             <div>
-              <p className="text-sm font-semibold text-red-800">Day {nextDay} quiz is overdue by {formatDuration(quizWindow.overdueMs)}</p>
+              <p className="text-sm font-semibold text-red-800">Chapter {nextDay} quiz is overdue by {formatDuration(quizWindow.overdueMs)}</p>
               <p className="mt-0.5 text-xs text-zinc-500">Attempt it as soon as possible. Your admin can see missed deadlines.</p>
             </div>
           </Link>
         ) : (
-          <Link href={`/day/${nextDay}`} className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-white px-4 py-3 transition-colors hover:bg-zinc-50">
+          <Link href={`/chapter/${nextDay}`} className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-white px-4 py-3 transition-colors hover:bg-zinc-50">
             <Clock className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
             <div>
-              <p className="text-sm font-semibold text-zinc-900">Attempt your Day {nextDay} quiz within {formatDuration(quizWindow.remainingMs)}</p>
+              <p className="text-sm font-semibold text-zinc-900">Attempt your Chapter {nextDay} quiz within {formatDuration(quizWindow.remainingMs)}</p>
               <p className="mt-0.5 text-xs text-zinc-500">You have {WINDOW_HOURS} hours after each quiz attempt to attempt the next one. Passing or not, any attempt resets the clock.</p>
             </div>
           </Link>

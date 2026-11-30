@@ -181,7 +181,7 @@ export default async function AnalyticsPage() {
       <div className="bg-white rounded-2xl border border-zinc-200">
         <div className="px-5 py-4 border-b border-zinc-100">
           <h2 className="font-semibold text-zinc-900">Employee Progress</h2>
-          <p className="text-xs text-zinc-400 mt-0.5">Per-employee completion, scores and activity. Click a name for the full day-by-day report.</p>
+          <p className="text-xs text-zinc-400 mt-0.5">Per-employee completion, scores and activity. Click a name for the full chapter-by-chapter report.</p>
         </div>
 
         {empStats.length === 0 ? (
@@ -223,7 +223,7 @@ export default async function AnalyticsPage() {
                             style={{ width: `${pct}%` }}
                           />
                         </div>
-                        <span className="text-xs text-zinc-500 shrink-0">{completed}/{totalCourses} days</span>
+                        <span className="text-xs text-zinc-500 shrink-0">{completed}/{totalCourses} chapters</span>
                       </div>
                     </td>
                     <td className={`px-5 py-3.5 font-semibold ${scoreColor(avgScore)}`}>
@@ -281,7 +281,7 @@ export default async function AnalyticsPage() {
       <div className="bg-white rounded-2xl border border-zinc-200">
         <div className="px-5 py-4 border-b border-zinc-100">
           <h2 className="font-semibold text-zinc-900">Course Performance</h2>
-          <p className="text-xs text-zinc-400 mt-0.5">How employees are performing on each day</p>
+          <p className="text-xs text-zinc-400 mt-0.5">How employees are performing on each chapter</p>
         </div>
 
         {courseStats.length === 0 ? (
@@ -305,7 +305,7 @@ export default async function AnalyticsPage() {
                     <td className="px-5 py-3.5">
                       <div>
                         <p className="font-medium text-zinc-900">{course.title}</p>
-                        <p className="text-xs text-zinc-400">Day {course.dayNumber}</p>
+                        <p className="text-xs text-zinc-400">Chapter {course.dayNumber}</p>
                       </div>
                     </td>
                     <td className="px-5 py-3.5 text-zinc-500">{unlocked} / {totalEmployees}</td>

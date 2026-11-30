@@ -100,7 +100,7 @@ export function LessonViewer({ course, quiz, start }: Props) {
   const currentKey = key(pos.ti, pos.mi)
 
   const readCount = flat.filter(f => read.has(key(f.ti, f.mi))).length
-  // Passing the quiz already proves the day was read; a day without reading is open straight away
+  // Passing the quiz already proves the chapter was read; a chapter without reading is open straight away
   const quizOpen = quiz.completed || total === 0 || readCount >= total
   const unread = flat.filter(f => !read.has(key(f.ti, f.mi)))
   const label = (f: { ti: number; mi: number; title: string }) => (named ? `${f.ti + 1}.${f.mi + 1} ` : '') + f.title
@@ -179,14 +179,14 @@ export function LessonViewer({ course, quiz, start }: Props) {
   return (
     <div className="space-y-6">
       <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-sm text-zinc-500 transition-colors hover:text-zinc-900">
-        <ArrowLeft className="h-4 w-4" /> All days
+        <ArrowLeft className="h-4 w-4" /> All chapters
       </Link>
 
       {/* Header */}
       <div className="rounded-2xl bg-gradient-to-br from-red-800 to-red-950 px-6 py-7 text-white sm:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="min-w-0">
-            <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">Day {course.dayNumber}</span>
+            <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">Chapter {course.dayNumber}</span>
             <h1 className="font-brand mt-3 text-2xl font-bold sm:text-3xl">{course.title}</h1>
             {course.description && <p className="mt-2 max-w-2xl text-sm text-red-100/80">{course.description}</p>}
           </div>
@@ -209,7 +209,7 @@ export function LessonViewer({ course, quiz, start }: Props) {
         <div className="min-w-0 space-y-6">
           {course.videos.length > 0 && (
             <section className="rounded-2xl border border-zinc-200 bg-white p-5">
-              <h2 className="mb-4 text-sm font-semibold text-zinc-900">Videos for this day</h2>
+              <h2 className="mb-4 text-sm font-semibold text-zinc-900">Videos for this chapter</h2>
               <Videos videos={course.videos} />
             </section>
           )}
@@ -328,7 +328,7 @@ export function LessonViewer({ course, quiz, start }: Props) {
           ) : (
             <section className="rounded-2xl border border-zinc-200 bg-white px-6 py-10 text-center">
               <BookOpen className="mx-auto mb-2 h-8 w-8 text-zinc-300" />
-              <p className="text-sm text-zinc-500">There&apos;s no reading for this day. Go straight to the quiz.</p>
+              <p className="text-sm text-zinc-500">There&apos;s no reading for this chapter. Go straight to the quiz.</p>
             </section>
           )}
 
@@ -363,7 +363,7 @@ export function LessonViewer({ course, quiz, start }: Props) {
           {total > 0 && (
             <section className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
               <div className="border-b border-zinc-100 px-5 py-4">
-                <h2 className="font-semibold text-zinc-900">Day outline</h2>
+                <h2 className="font-semibold text-zinc-900">Chapter outline</h2>
                 <p className="mt-0.5 text-xs text-zinc-400">
                   {named ? `${topics.length} topic${topics.length === 1 ? '' : 's'} · ` : ''}{total} lesson{total === 1 ? '' : 's'}
                 </p>
@@ -439,7 +439,7 @@ export function LessonViewer({ course, quiz, start }: Props) {
                 {quizOpen ? <FileQuestion className="h-5 w-5" /> : <Lock className="h-5 w-5" />}
               </div>
               <div>
-                <h2 className="font-semibold text-zinc-900">Day {course.dayNumber} quiz</h2>
+                <h2 className="font-semibold text-zinc-900">Chapter {course.dayNumber} quiz</h2>
                 <p className="text-xs text-zinc-400">{quiz.questionCount} questions · pass mark {quiz.passMark}%</p>
               </div>
             </div>
@@ -450,7 +450,7 @@ export function LessonViewer({ course, quiz, start }: Props) {
               </p>
             ) : quiz.attempts > 0 ? (
               <p className="mt-4 rounded-lg bg-zinc-50 px-3 py-2 text-sm text-zinc-600">
-                Best so far {quiz.bestScore}%. You need {quiz.passMark}%{quiz.hasNextDay ? ' to unlock the next day' : ''}.
+                Best so far {quiz.bestScore}%. You need {quiz.passMark}%{quiz.hasNextDay ? ' to unlock the next chapter' : ''}.
               </p>
             ) : null}
 

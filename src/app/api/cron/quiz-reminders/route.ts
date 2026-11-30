@@ -64,7 +64,7 @@ export async function GET(req: NextRequest) {
       if ((err as { code?: number }).code === 11000) continue
       throw err
     }
-    const link = `${origin}/day/${day}`
+    const link = `${origin}/chapter/${day}`
     const { subject, html } = kind === 'quiz-overdue'
       ? quizOverdueEmail(emp.name, day, w.deadline, link)
       : quizWarningEmail(emp.name, day, w.deadline, link)

@@ -10,7 +10,7 @@ export interface QuizWindow {
 }
 
 // Every quiz attempt (pass or fail) opens a fresh WINDOW_HOURS window to attempt the next quiz.
-// Windows stop once all days are completed. Missing a window is only flagged, never blocked.
+// Windows stop once all chapters are completed. Missing a window is only flagged, never blocked.
 export function computeQuizWindow(attemptTimes: Date[], finishedAt: Date | null, now = new Date()): QuizWindow {
   let times = attemptTimes.map(t => new Date(t).getTime()).sort((a, b) => a - b)
   if (finishedAt) times = times.filter(t => t <= finishedAt.getTime())
@@ -40,7 +40,7 @@ export function attemptLateness(attemptTimes: Date[], finishedAt: Date | null): 
   return late
 }
 
-// Training is finished when every day is completed; returns when the last one was
+// Training is finished when every chapter is completed; returns when the last one was
 export function trainingFinishedAt(progress: { completed: boolean; completedAt?: Date | null }[], totalCourses: number): Date | null {
   const done = progress.filter(p => p.completed)
   if (totalCourses === 0 || done.length < totalCourses) return null
@@ -48,7 +48,7 @@ export function trainingFinishedAt(progress: { completed: boolean; completedAt?:
   return new Date(Math.max(...times))
 }
 
-// First day (by dayNumber) the employee hasn't completed yet
+// First chapter (by dayNumber) the employee hasn't completed yet
 export function nextIncompleteDay(
   courses: { _id: unknown; dayNumber: number }[],
   progress: { courseId: unknown; completed: boolean }[],

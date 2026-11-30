@@ -34,8 +34,8 @@ export default async function CoursesPage() {
     <div className="space-y-6">
       <PageHeader
         title="Courses"
-        subtitle={`${courses.length} training ${courses.length === 1 ? 'day' : 'days'} · lessons and quizzes`}
-        actions={<Link href="/admin/courses/new" className={bandButton}><Plus className="h-4 w-4" /> Add day</Link>}
+        subtitle={`${courses.length} ${courses.length === 1 ? 'chapter' : 'chapters'} · lessons and quizzes`}
+        actions={<Link href="/admin/courses/new" className={bandButton}><Plus className="h-4 w-4" /> Add chapter</Link>}
       />
 
       {courses.length === 0 ? (

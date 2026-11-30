@@ -210,12 +210,12 @@ export function CourseEditor({ course }: { course: Course | null }) {
     <div className="space-y-6">
       <PageHeader
         back={{ href: '/admin/courses', label: 'Back to Courses' }}
-        eyebrow={isNew ? 'New training day' : `Day ${course!.dayNumber}`}
-        title={isNew ? 'Add a day' : course!.title || 'Edit day'}
-        subtitle="Lessons, videos and the quiz for this day"
+        eyebrow={isNew ? 'New chapter' : `Chapter ${course!.dayNumber}`}
+        title={isNew ? 'Add a chapter' : course!.title || 'Edit chapter'}
+        subtitle="Lessons, videos and the quiz for this chapter"
         actions={!isNew ? (
           <button onClick={deleteCourse} className={bandButtonGhost}>
-            <Trash2 className="h-4 w-4" /> Delete day
+            <Trash2 className="h-4 w-4" /> Delete chapter
           </button>
         ) : undefined}
       />
@@ -223,10 +223,10 @@ export function CourseEditor({ course }: { course: Course | null }) {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Course details */}
         <div className="bg-white rounded-2xl border border-zinc-200 p-6 space-y-4">
-          <h2 className="font-semibold text-zinc-900">Day details</h2>
+          <h2 className="font-semibold text-zinc-900">Chapter details</h2>
           <div className="grid gap-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
             <div>
-              <label className="block text-sm font-medium text-zinc-700 mb-1.5">Day number</label>
+              <label className="block text-sm font-medium text-zinc-700 mb-1.5">Chapter number</label>
               <input type="number" min={1} max={30} value={form.dayNumber} onChange={e => setForm(p => ({ ...p, dayNumber: parseInt(e.target.value) }))} required className="w-full px-3 py-2.5 border border-zinc-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-800/30 focus:border-transparent" />
             </div>
             <div>
@@ -236,7 +236,7 @@ export function CourseEditor({ course }: { course: Course | null }) {
           </div>
           <div>
             <label className="block text-sm font-medium text-zinc-700 mb-1.5">Description</label>
-            <input type="text" value={form.description} onChange={e => setForm(p => ({ ...p, description: e.target.value }))} placeholder="Short description shown on day card" className="w-full px-3 py-2.5 border border-zinc-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-800/30 focus:border-transparent" />
+            <input type="text" value={form.description} onChange={e => setForm(p => ({ ...p, description: e.target.value }))} placeholder="Short description shown on the chapter card" className="w-full px-3 py-2.5 border border-zinc-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-800/30 focus:border-transparent" />
           </div>
           <div className="border-t border-zinc-100 pt-4">
             <div>
@@ -540,7 +540,7 @@ export function CourseEditor({ course }: { course: Course | null }) {
               <p className="text-sm font-medium text-zinc-900">Number of questions</p>
               <p className="text-xs text-zinc-500 mt-0.5">
                 {usesAi
-                  ? `Total questions in this day's quiz (${MIN_QUESTIONS}–${MAX_QUESTIONS}). Manual questions count towards it.`
+                  ? `Total questions in this chapter's quiz (${MIN_QUESTIONS}–${MAX_QUESTIONS}). Manual questions count towards it.`
                   : 'Only used when AI generates questions — tick the box below or remove manual questions.'}
               </p>
             </div>

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 
-// Maroon header band shared by admin pages, matching the employee Day/Dashboard headers
+// Maroon header band shared by admin pages, matching the employee Chapter/Dashboard headers
 export function PageHeader({ eyebrow, title, subtitle, back, actions, children }: {
   eyebrow?: React.ReactNode
   title: React.ReactNode

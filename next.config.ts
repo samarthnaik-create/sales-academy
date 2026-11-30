@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // Training is now in chapters: keep old /day/N links (emails, bookmarks) working
+  async redirects() {
+    return [{ source: "/day/:n", destination: "/chapter/:n", permanent: true }];
+  },
 };
 
 export default nextConfig;

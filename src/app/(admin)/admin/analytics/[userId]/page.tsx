@@ -59,7 +59,7 @@ export default async function EmployeeAnalyticsPage({ params }: Props) {
   const avgScore = scores.length ? Math.round(scores.reduce((s, n) => s + n, 0) / scores.length) : null
   const tabSwitches = attempts.reduce((s, a) => s + (a.tabSwitches ?? 0), 0)
 
-  // Per-day breakdown
+  // Per-chapter breakdown
   const days = courses.map(course => {
     const cid = String(course._id)
     const p = progressByCourse[cid]
@@ -92,7 +92,7 @@ export default async function EmployeeAnalyticsPage({ params }: Props) {
   const history = attempts.map((a, i) => ({ ...a, late: lateness[i], course: courseById[String(a.courseId)] })).reverse()
 
   const cards = [
-    { label: 'Days completed', value: `${completedCount}/${totalCourses}` },
+    { label: 'Chapters completed', value: `${completedCount}/${totalCourses}` },
     { label: 'Avg quiz score', value: avgScore !== null ? `${avgScore}%` : '—', color: scoreColor(avgScore) },
     { label: unfinished ? `Quiz attempts (${unfinished} not submitted)` : 'Quiz attempts', value: attempts.length },
     { label: 'Missed windows', value: quizWindow.missed, color: quizWindow.missed ? 'text-amber-600' : undefined },
@@ -128,7 +128,7 @@ export default async function EmployeeAnalyticsPage({ params }: Props) {
           <div className="flex items-start gap-3 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
             <AlertCircle className="h-4 w-4 text-red-800 shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-semibold text-red-800">Overdue: Day {nextDay} quiz is {formatDuration(quizWindow.overdueMs)} late</p>
+              <p className="text-sm font-semibold text-red-800">Overdue: Chapter {nextDay} quiz is {formatDuration(quizWindow.overdueMs)} late</p>
               <p className="text-xs text-red-700 mt-0.5">It was due by {fmtDateTime(quizWindow.deadline)} ({WINDOW_HOURS}h after the last attempt).</p>
             </div>
           </div>
@@ -136,7 +136,7 @@ export default async function EmployeeAnalyticsPage({ params }: Props) {
           <div className="flex items-start gap-3 bg-white border border-zinc-200 rounded-xl px-4 py-3">
             <Clock className="h-4 w-4 text-zinc-500 shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-semibold text-zinc-900">On track: Day {nextDay} quiz due in {formatDuration(quizWindow.remainingMs)}</p>
+              <p className="text-sm font-semibold text-zinc-900">On track: Chapter {nextDay} quiz due in {formatDuration(quizWindow.remainingMs)}</p>
               <p className="text-xs text-zinc-500 mt-0.5">Deadline {fmtDateTime(quizWindow.deadline)}.</p>
             </div>
           </div>
@@ -158,17 +158,17 @@ export default async function EmployeeAnalyticsPage({ params }: Props) {
         ))}
       </div>
 
-      {/* Day by day */}
+      {/* Chapter by chapter */}
       <div className="bg-white rounded-2xl border border-zinc-200">
         <div className="px-5 py-4 border-b border-zinc-100">
-          <h2 className="font-semibold text-zinc-900">Day by Day</h2>
-          <p className="text-xs text-zinc-400 mt-0.5">When each day was attempted and completed, with scores and attempts</p>
+          <h2 className="font-semibold text-zinc-900">Chapter by Chapter</h2>
+          <p className="text-xs text-zinc-400 mt-0.5">When each chapter was attempted and completed, with scores and attempts</p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-zinc-100 bg-zinc-50">
-                <th className="text-left px-5 py-3 font-medium text-zinc-500">Day</th>
+                <th className="text-left px-5 py-3 font-medium text-zinc-500">Chapter</th>
                 <th className="text-left px-5 py-3 font-medium text-zinc-500">Status</th>
                 <th className="text-left px-5 py-3 font-medium text-zinc-500">First Attempt</th>
                 <th className="text-left px-5 py-3 font-medium text-zinc-500">Completed On</th>
@@ -181,7 +181,7 @@ export default async function EmployeeAnalyticsPage({ params }: Props) {
               {days.map(d => (
                 <tr key={d.id} className={d.unlocked ? '' : 'text-zinc-300'}>
                   <td className="px-5 py-3.5">
-                    <p className={`font-medium ${d.unlocked ? 'text-zinc-900' : 'text-zinc-400'}`}>Day {d.dayNumber}</p>
+                    <p className={`font-medium ${d.unlocked ? 'text-zinc-900' : 'text-zinc-400'}`}>Chapter {d.dayNumber}</p>
                     <p className="text-xs text-zinc-400 max-w-[220px] truncate">{d.title}</p>
                   </td>
                   <td className="px-5 py-3.5">
@@ -236,7 +236,7 @@ export default async function EmployeeAnalyticsPage({ params }: Props) {
               <thead>
                 <tr className="border-b border-zinc-100 bg-zinc-50">
                   <th className="text-left px-5 py-3 font-medium text-zinc-500">Date &amp; Time</th>
-                  <th className="text-left px-5 py-3 font-medium text-zinc-500">Day</th>
+                  <th className="text-left px-5 py-3 font-medium text-zinc-500">Chapter</th>
                   <th className="text-left px-5 py-3 font-medium text-zinc-500">Score</th>
                   <th className="text-left px-5 py-3 font-medium text-zinc-500">Result</th>
                   <th className="text-left px-5 py-3 font-medium text-zinc-500">Tab Switches</th>
@@ -247,7 +247,7 @@ export default async function EmployeeAnalyticsPage({ params }: Props) {
                 {history.map(a => (
                   <tr key={String(a._id)}>
                     <td className="px-5 py-3 text-xs text-zinc-500 whitespace-nowrap">{fmtDateTime(a.createdAt)}</td>
-                    <td className="px-5 py-3 text-zinc-700 whitespace-nowrap">{a.course ? `Day ${a.course.dayNumber}` : 'Deleted day'}</td>
+                    <td className="px-5 py-3 text-zinc-700 whitespace-nowrap">{a.course ? `Chapter ${a.course.dayNumber}` : 'Deleted chapter'}</td>
                     {isSubmitted(a) ? (
                       <>
                         <td className={`px-5 py-3 font-semibold ${scoreColor(a.score)}`}>{a.score}%</td>

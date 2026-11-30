@@ -90,7 +90,7 @@ export function AnnouncementManager({ announcements: initial, employees }: { ann
         <h2 className="font-semibold text-zinc-900">New Announcement</h2>
         <div>
           <label className="block text-sm font-medium text-zinc-700 mb-1.5">Title <span className="text-red-500">*</span></label>
-          <input value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Complete Day 3 by Friday" className={inputClass} />
+          <input value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Complete Chapter 3 by Friday" className={inputClass} />
         </div>
         <div>
           <label className="block text-sm font-medium text-zinc-700 mb-1.5">Message (optional)</label>

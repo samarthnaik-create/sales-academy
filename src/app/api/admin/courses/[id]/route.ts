@@ -19,14 +19,14 @@ export async function PUT(req: NextRequest, { params }: Props) {
 
   const day = parseDayNumber(dayNumber)
   const cleanTitle = str(title, 200)
-  if (!cleanTitle || !day) return NextResponse.json({ error: 'Title and day number required' }, { status: 400 })
+  if (!cleanTitle || !day) return NextResponse.json({ error: 'Title and chapter number required' }, { status: 400 })
   const questions = cleanQuizzes(quizzes)
   if (!questions) return NextResponse.json({ error: 'Every question needs text, at least 2 options and a correct answer' }, { status: 400 })
 
   await connectDB()
   if (!(await Course.exists({ _id: id }))) return NextResponse.json({ error: 'Course not found' }, { status: 404 })
   if (await Course.exists({ dayNumber: day, _id: { $ne: id } })) {
-    return NextResponse.json({ error: `Day ${day} already exists` }, { status: 409 })
+    return NextResponse.json({ error: `Chapter ${day} already exists` }, { status: 409 })
   }
 
   // Save the course first, so a failure can't leave it with its questions deleted

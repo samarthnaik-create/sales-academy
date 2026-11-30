@@ -95,7 +95,7 @@ async function recordResult(userId: string, courseId: string, score: number, pas
   const existing = await Progress.findOne({ userId, courseId }).lean()
   await Progress.findOneAndUpdate(
     { userId, courseId },
-    // Failing a retake must not un-complete a day; completedAt keeps the first pass
+    // Failing a retake must not un-complete a chapter; completedAt keeps the first pass
     { $set: { score: Math.max(score, existing?.score ?? 0), ...(passed && !existing?.completed ? { completed: true, completedAt: new Date() } : {}) } },
     { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
   )

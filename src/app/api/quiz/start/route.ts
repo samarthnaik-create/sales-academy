@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
   const course = await Course.findById(courseId, { dayNumber: 1 }).lean()
   if (!course) return NextResponse.json({ error: 'Course not found' }, { status: 404 })
   if (!(await checkCourseAccess(session.user.id, courseId, course.dayNumber))) {
-    return NextResponse.json({ error: 'This day is still locked' }, { status: 403 })
+    return NextResponse.json({ error: 'This chapter is still locked' }, { status: 403 })
   }
 
   const quizzes = await Quiz.find({ courseId }, { answer: 1 }).lean()

@@ -15,14 +15,14 @@ export async function POST(req: NextRequest) {
   const { description, videoUrl, videos, content, aiTopup, questionCount } = body
   const dayNumber = parseDayNumber(body.dayNumber)
   const title = str(body.title, 200)
-  if (!title || !dayNumber) return NextResponse.json({ error: 'Title and day number required' }, { status: 400 })
+  if (!title || !dayNumber) return NextResponse.json({ error: 'Title and chapter number required' }, { status: 400 })
   const quizzes = cleanQuizzes(body.quizzes)
   if (!quizzes) return NextResponse.json({ error: 'Every question needs text, at least 2 options and a correct answer' }, { status: 400 })
 
   await connectDB()
 
   const existing = await Course.findOne({ dayNumber }).lean()
-  if (existing) return NextResponse.json({ error: `Day ${dayNumber} already exists` }, { status: 409 })
+  if (existing) return NextResponse.json({ error: `Chapter ${dayNumber} already exists` }, { status: 409 })
 
   const course = await Course.create({
     title,

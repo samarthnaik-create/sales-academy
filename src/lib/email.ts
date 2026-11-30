@@ -48,21 +48,21 @@ function layout(heading: string, color: string, body: string, link: string, butt
 
 export function quizWarningEmail(name: string, day: number, deadline: Date, link: string) {
   return {
-    subject: `Reminder: attempt your Day ${day} quiz by ${formatIST(deadline)}`,
+    subject: `Reminder: attempt your Chapter ${day} quiz by ${formatIST(deadline)}`,
     html: layout(
-      `Day ${day} quiz due in ${formatDuration(deadline.getTime() - Date.now())}`, '#d97706',
-      `<p>Hi ${esc(name)},</p><p>Your <strong>Day ${day}</strong> quiz is due by <strong>${formatIST(deadline)}</strong>. Attempt it before then to stay on track.</p>`,
-      link, `Go to Day ${day}`),
+      `Chapter ${day} quiz due in ${formatDuration(deadline.getTime() - Date.now())}`, '#d97706',
+      `<p>Hi ${esc(name)},</p><p>Your <strong>Chapter ${day}</strong> quiz is due by <strong>${formatIST(deadline)}</strong>. Attempt it before then to stay on track.</p>`,
+      link, `Go to Chapter ${day}`),
   }
 }
 
 export function quizOverdueEmail(name: string, day: number, deadline: Date, link: string) {
   return {
-    subject: `Overdue: your Day ${day} quiz`,
+    subject: `Overdue: your Chapter ${day} quiz`,
     html: layout(
-      `Day ${day} quiz is overdue`, '#dc2626',
-      `<p>Hi ${esc(name)},</p><p>Your <strong>Day ${day}</strong> quiz was due by <strong>${formatIST(deadline)}</strong> and hasn't been attempted yet. Please attempt it as soon as possible. Your admin can see missed deadlines.</p>`,
-      link, `Attempt Day ${day} now`),
+      `Chapter ${day} quiz is overdue`, '#dc2626',
+      `<p>Hi ${esc(name)},</p><p>Your <strong>Chapter ${day}</strong> quiz was due by <strong>${formatIST(deadline)}</strong> and hasn't been attempted yet. Please attempt it as soon as possible. Your admin can see missed deadlines.</p>`,
+      link, `Attempt Chapter ${day} now`),
   }
 }
 

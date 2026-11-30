@@ -17,7 +17,7 @@ export function QuizRules({ dayNumber, note, error, onStart }: {
           <ShieldCheck className="h-5 w-5" />
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Day {dayNumber} quiz</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Chapter {dayNumber} quiz</p>
           <h2 className="text-lg font-semibold text-zinc-900">Before you begin</h2>
         </div>
       </div>

@@ -58,7 +58,7 @@ export default async function AdminPage() {
 
   const stats = [
     { label: 'Employees', value: people.length, sub: `${activeThisWeek} active this week`, icon: Users, href: '/admin/employees' },
-    { label: 'Training days', value: totalCourses, sub: 'in the programme', icon: BookOpen, href: '/admin/courses' },
+    { label: 'Chapters', value: totalCourses, sub: 'in the programme', icon: BookOpen, href: '/admin/courses' },
     { label: 'Quizzes passed', value: passedCount, sub: `${passRate}% pass rate`, icon: CheckCircle2, href: '/admin/analytics' },
     { label: 'Training complete', value: people.filter(p => p.done).length, sub: `of ${people.length} employees`, icon: Trophy, href: '/admin/analytics' },
   ]
@@ -122,7 +122,7 @@ export default async function AdminPage() {
                   <Link href={`/admin/analytics/${a.userId}`} className="flex items-center gap-4 px-5 py-3 transition-colors hover:bg-zinc-50">
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium text-zinc-900">{a.name}</p>
-                      <p className="truncate text-xs text-zinc-400">Day {a.course?.dayNumber ?? '?'} · {a.course?.title ?? 'Removed day'}</p>
+                      <p className="truncate text-xs text-zinc-400">Chapter {a.course?.dayNumber ?? '?'} · {a.course?.title ?? 'Removed chapter'}</p>
                     </div>
                     <span className="hidden text-xs text-zinc-400 sm:block">{a.when}</span>
                     <span className="w-20 text-right text-sm font-semibold">

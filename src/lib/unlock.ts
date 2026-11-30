@@ -6,9 +6,9 @@ import { PASS_THRESHOLD } from '@/lib/quiz-config'
 /**
  * Returns true if an employee should have access to a course.
  * Access is granted if:
- *   - It's Day 1 (always open), OR
+ *   - It's Chapter 1 (always open), OR
  *   - The Progress record has unlocked=true, OR
- *   - The employee passed (score ≥ PASS_THRESHOLD, completed) the previous day's course
+ *   - The employee passed (score ≥ PASS_THRESHOLD, completed) the previous chapter
  *
  * When implicit access is detected via the third rule, the unlock record is
  * auto-written so future visits are instant — no manual DB fixes needed.
@@ -25,7 +25,7 @@ export async function checkCourseAccess(
   const progress = await Progress.findOne({ userId, courseId }).lean()
   if (progress?.unlocked) return true
 
-  // Check if previous day was passed
+  // Check if previous chapter was passed
   const prevCourse = await Course.findOne({ dayNumber: dayNumber - 1 }).select('_id').lean()
   if (!prevCourse) return false
 

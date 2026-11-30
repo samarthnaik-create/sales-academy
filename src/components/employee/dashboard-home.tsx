@@ -45,7 +45,7 @@ export function DashboardHome({ firstName, completed, total, resume, days, child
   const shown = tab === 'progress' ? inProgress : tab === 'done' ? done : days
 
   const tabs: { id: Tab; label: string; count: number }[] = [
-    { id: 'all', label: 'All days', count: days.length },
+    { id: 'all', label: 'All chapters', count: days.length },
     { id: 'progress', label: 'In progress', count: inProgress.length },
     { id: 'done', label: 'Completed', count: done.length },
   ]
@@ -58,7 +58,7 @@ export function DashboardHome({ firstName, completed, total, resume, days, child
           <div>
             <h1 className="font-brand text-3xl font-bold md:text-4xl">Hi {firstName}!</h1>
             <p className="mt-2 text-sm text-red-100/80">
-              {allDone ? `You've completed all ${total} days. Well done!` : `${completed} of ${total} days completed`}
+              {allDone ? `You've completed all ${total} chapters. Well done!` : `${completed} of ${total} chapters completed`}
             </p>
             <div className="mt-3 h-1.5 w-full max-w-56 overflow-hidden rounded-full bg-white/20">
               <div className="h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
@@ -66,12 +66,12 @@ export function DashboardHome({ firstName, completed, total, resume, days, child
           </div>
           {resume && !allDone && (
             <Link
-              href={`/day/${resume.dayNumber}`}
+              href={`/chapter/${resume.dayNumber}`}
               className="group inline-flex max-w-full items-center gap-3 self-start rounded-xl bg-white px-4 py-3 text-zinc-900 transition-shadow hover:shadow-lg md:self-auto"
             >
               <div className="min-w-0">
                 <p className="text-xs text-zinc-500">Continue where you left off</p>
-                <p className="truncate text-sm font-semibold">Day {resume.dayNumber} · {resume.title}</p>
+                <p className="truncate text-sm font-semibold">Chapter {resume.dayNumber} · {resume.title}</p>
                 {resume.position && <p className="truncate text-xs text-zinc-400">{resume.position}</p>}
               </div>
               <ArrowRight className="h-4 w-4 shrink-0 text-red-800 transition-transform group-hover:translate-x-0.5" />
@@ -95,10 +95,10 @@ export function DashboardHome({ firstName, completed, total, resume, days, child
 
       {children}
 
-      {/* Day cards */}
+      {/* Chapter cards */}
       {shown.length === 0 ? (
         <p className="rounded-xl border border-zinc-200 bg-white py-12 text-center text-sm text-zinc-400">
-          {tab === 'done' ? 'No days completed yet' : tab === 'progress' ? 'Nothing in progress' : 'No training days yet'}
+          {tab === 'done' ? 'No chapters completed yet' : tab === 'progress' ? 'Nothing in progress' : 'No chapters yet'}
         </p>
       ) : (
         <div key={tab} className="animate-fade space-y-4">
@@ -112,14 +112,14 @@ export function DashboardHome({ firstName, completed, total, resume, days, child
                   locked ? 'border-zinc-100' : 'border-zinc-200 hover:-translate-y-0.5 hover:shadow-md'
                 }`}
               >
-                {/* Day tile */}
+                {/* Chapter tile */}
                 <div className={`relative flex h-28 shrink-0 flex-col justify-end overflow-hidden rounded-xl p-4 sm:h-auto sm:w-44 ${
                   locked ? 'bg-zinc-100 text-zinc-400'
                     : d.completed ? 'bg-zinc-50 text-zinc-500'
                     : 'bg-gradient-to-br from-red-800 to-red-950 text-white'
                 }`}>
                   {!locked && !d.completed && <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/10" />}
-                  <span className="text-xs font-semibold uppercase tracking-widest opacity-80">Day</span>
+                  <span className="text-xs font-semibold uppercase tracking-widest opacity-80">Chapter</span>
                   <span className="font-brand text-4xl font-bold leading-none">{d.dayNumber}</span>
                   {d.completed && <CheckCircle2 className="absolute right-3 top-3 h-5 w-5 text-emerald-600" />}
                   {locked && <Lock className="absolute right-3 top-3 h-4 w-4" />}
@@ -142,14 +142,14 @@ export function DashboardHome({ firstName, completed, total, resume, days, child
 
                   <div className="mt-4">
                     {locked ? (
-                      <p className="text-xs text-zinc-400">Pass Day {d.dayNumber - 1} to unlock</p>
+                      <p className="text-xs text-zinc-400">Pass Chapter {d.dayNumber - 1} to unlock</p>
                     ) : d.completed ? (
-                      <Link href={`/day/${d.dayNumber}`} className="inline-flex items-center rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50">
+                      <Link href={`/chapter/${d.dayNumber}`} className="inline-flex items-center rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50">
                         Review
                       </Link>
                     ) : (
-                      <Link href={`/day/${d.dayNumber}`} className="inline-flex items-center gap-1.5 rounded-lg bg-red-800 px-4 py-2 text-sm font-medium text-white transition-[background-color,transform] hover:bg-red-900 active:scale-[0.97]">
-                        {d.visited || d.attempts > 0 ? 'Continue' : 'Start day'} <ArrowRight className="h-4 w-4" />
+                      <Link href={`/chapter/${d.dayNumber}`} className="inline-flex items-center gap-1.5 rounded-lg bg-red-800 px-4 py-2 text-sm font-medium text-white transition-[background-color,transform] hover:bg-red-900 active:scale-[0.97]">
+                        {d.visited || d.attempts > 0 ? 'Continue' : 'Start chapter'} <ArrowRight className="h-4 w-4" />
                       </Link>
                     )}
                   </div>

@@ -235,7 +235,7 @@ export function QuizEngine({ course, questions, progress, hasNextDay, skipIntro,
           <div className="text-4xl mb-2">{passed ? '🏆' : '😔'}</div>
           <h2 className="text-xl font-bold mb-1">{passed ? 'Congratulations!' : 'Almost there!'}</h2>
           <p className={passed ? 'text-green-100 text-sm' : 'text-red-100 text-sm'}>
-            {passed ? 'You passed and unlocked the next day!' : `You need ${PASS_THRESHOLD}% to pass. Keep going!`}
+            {passed ? 'You passed and unlocked the next chapter!' : `You need ${PASS_THRESHOLD}% to pass. Keep going!`}
           </p>
           {Object.keys(answers).length < total && (
             <p className={cn('text-xs mt-1', passed ? 'text-green-100' : 'text-red-100')}>
@@ -293,7 +293,7 @@ export function QuizEngine({ course, questions, progress, hasNextDay, skipIntro,
         <div className="flex gap-3 justify-center pb-8">
           {passed ? (
             <>
-              {hasNextDay && <button onClick={() => router.push(`/day/${course.dayNumber + 1}`)} className="bg-red-800 hover:bg-red-900 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors">Next Day →</button>}
+              {hasNextDay && <button onClick={() => router.push(`/chapter/${course.dayNumber + 1}`)} className="bg-red-800 hover:bg-red-900 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors">Next Chapter →</button>}
               <button onClick={() => router.push('/dashboard')} className="border border-zinc-300 text-zinc-700 hover:bg-zinc-50 text-sm font-medium px-5 py-2.5 rounded-lg transition-colors">
                 {hasNextDay ? 'Dashboard' : '🎉 Back to Dashboard'}
               </button>
@@ -307,7 +307,7 @@ export function QuizEngine({ course, questions, progress, hasNextDay, skipIntro,
                 attemptIdRef.current = undefined; finishedRef.current = false; setLeftEarly(false)
                 setState('intro')
               }} className="bg-red-800 hover:bg-red-900 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors">Retry Quiz</button>
-              <button onClick={() => router.push(`/day/${course.dayNumber}`)} className="border border-zinc-300 text-zinc-700 hover:bg-zinc-50 text-sm font-medium px-5 py-2.5 rounded-lg transition-colors">Review Lesson</button>
+              <button onClick={() => router.push(`/chapter/${course.dayNumber}`)} className="border border-zinc-300 text-zinc-700 hover:bg-zinc-50 text-sm font-medium px-5 py-2.5 rounded-lg transition-colors">Review Lesson</button>
             </>
           )}
         </div>
