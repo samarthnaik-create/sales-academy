@@ -83,7 +83,8 @@ export function EmployeeActions({ mode, employeeId, employeeName }: Props) {
       )}
 
       {open && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+        // text-zinc-900: the "Add" button lives in the white-text header band; don't inherit that
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4 text-left text-zinc-900">
           <div className="bg-white rounded-2xl w-full max-w-md p-6 shadow-xl">
             <div className="flex items-center justify-between mb-5">
               <h2 className="font-bold text-zinc-900">
@@ -95,7 +96,7 @@ export function EmployeeActions({ mode, employeeId, employeeName }: Props) {
             </div>
 
             {mode === 'add' ? (
-              <form onSubmit={handleAdd} className="space-y-4">
+              <form onSubmit={handleAdd} autoComplete="off" className="space-y-4">
                 {[
                   { label: 'Full Name', key: 'name', type: 'text', placeholder: 'John Smith' },
                   { label: 'Username', key: 'username', type: 'text', placeholder: 'johnsmith' },
@@ -111,6 +112,10 @@ export function EmployeeActions({ mode, employeeId, employeeName }: Props) {
                       onChange={e => setField(f.key, f.key === 'username' ? e.target.value.toLowerCase() : e.target.value)}
                       placeholder={f.placeholder}
                       required={f.key !== 'email'}
+                      // Stop the browser filling in (or saving over) the admin's own login
+                      autoComplete={f.key === 'password' ? 'new-password' : 'off'}
+                      autoCapitalize={f.key === 'name' ? 'words' : 'none'}
+                      spellCheck={false}
                       className={`w-full px-3 py-2.5 border border-zinc-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-800/30 focus:border-transparent${f.key === "password" ? " pr-10" : ""}`}
                     />
                     {f.key === 'password' && <PasswordToggle shown={showPassword} onToggle={() => setShowPassword(v => !v)} />}
@@ -150,6 +155,7 @@ export function EmployeeActions({ mode, employeeId, employeeName }: Props) {
                     value={newPassword}
                     onChange={e => setNewPassword(e.target.value)}
                     placeholder="Min 6 characters"
+                    autoComplete="new-password"
                     required
                     minLength={6}
                     className="w-full px-3 py-2.5 border border-zinc-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-800/30 focus:border-transparent pr-10"
