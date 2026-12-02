@@ -6,6 +6,7 @@ import type { QnaItem } from '@/lib/qna'
 import { QNA_MAX_IMAGES, QNA_MAX_TEXT, OTHERS_PROJECT, projectOptions } from '@/lib/qna'
 import { compressImage } from '@/lib/compress-image'
 import { QuestionCard } from '@/components/qna/question-card'
+import { QnaThread } from '@/components/qna/qna-thread'
 import { PageHeader, bandButton } from '@/components/ui/page-header'
 
 type Tab = 'answered' | 'mine'
@@ -231,7 +232,9 @@ export function QnaBoard({ items, projects }: { items: QnaItem[]; projects: stri
                   <Trash2 className="h-4 w-4" />
                 </button>
               )}
-            />
+            >
+              <QnaThread q={q} />
+            </QuestionCard>
           ))
         )}
       </div>

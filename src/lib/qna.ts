@@ -32,7 +32,23 @@ export interface QnaItem {
   answeredAt: string | null
   isPrivate: boolean
   createdAt: string
+  replies: ReplyItem[]
 }
+
+// A follow-up in a question's thread
+export interface ReplyItem {
+  id: string
+  text: string
+  images: string[]
+  author: string // display name as the viewer should see it
+  byAdmin: boolean
+  anonymous: boolean
+  mine: boolean
+  isNew: boolean // admin view: not seen yet
+  createdAt: string
+}
+
+export const QNA_MAX_REPLIES_PER_HOUR = 30
 
 // Project filter options: the admin's list, any older names still on questions, then Others
 export function projectOptions(projects: string[], items: { project: string }[]) {

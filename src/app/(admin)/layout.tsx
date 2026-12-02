@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import { getSession } from '@/lib/auth'
 import { Sidebar } from '@/components/layout/sidebar'
 import { connectDB } from '@/lib/mongoose'
-import { Question } from '@/models/Question'
+import { Question, QuestionReply } from '@/models/Question'
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession()
@@ -10,7 +10,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (session.user.role !== 'admin') redirect('/dashboard')
 
   await connectDB()
-  const qnaWaiting = await Question.countDocuments({ answer: { $in: [null, ''] } })
+  // Badge: questions waiting for an answer + follow-up replies the admin hasn't seen
+  const [unanswered, newReplies] = await Promise.all([
+    Question.countDocuments({ answer: { $in: [null, ''] } }),
+    QuestionReply.countDocuments({ seenByAdmin: false }),
+  ])
+  const qnaWaiting = unanswered + newReplies
 
   return (
     <div className="flex h-screen overflow-hidden bg-zinc-50">

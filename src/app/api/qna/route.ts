@@ -6,7 +6,8 @@ import { User } from '@/models/User'
 import { Project } from '@/models/Project'
 import { str } from '@/lib/validate'
 import { emailConfigured, sendEmail, newQuestionEmail, isRealEmail } from '@/lib/email'
-import { QNA_MAX_IMAGES, QNA_MAX_IMAGE_BYTES, QNA_MAX_TEXT, QNA_MAX_PENDING, OTHERS_PROJECT, sniffImage } from '@/lib/qna'
+import { QNA_MAX_TEXT, QNA_MAX_PENDING, OTHERS_PROJECT } from '@/lib/qna'
+import { readImages } from '@/lib/qna-server'
 
 export const maxDuration = 60
 
@@ -25,16 +26,9 @@ export async function POST(req: NextRequest) {
   const projectInput = str(form.get('project'), 80)
   if (!projectInput) return NextResponse.json({ error: 'Please choose the project your question is about' }, { status: 400 })
 
-  const files = form.getAll('images').filter((f): f is File => f instanceof File && f.size > 0)
-  if (files.length > QNA_MAX_IMAGES) return NextResponse.json({ error: `Up to ${QNA_MAX_IMAGES} images` }, { status: 400 })
-  const images: { data: Buffer; contentType: string }[] = []
-  for (const f of files) {
-    if (f.size > QNA_MAX_IMAGE_BYTES) return NextResponse.json({ error: 'An image is too large' }, { status: 400 })
-    const data = Buffer.from(await f.arrayBuffer())
-    const contentType = sniffImage(data)
-    if (!contentType) return NextResponse.json({ error: 'Only photos and screenshots (JPG, PNG, WebP, GIF) can be attached' }, { status: 400 })
-    images.push({ data, contentType })
-  }
+  const imgs = await readImages(form)
+  if (!imgs.ok) return NextResponse.json({ error: imgs.error }, { status: 400 })
+  const images = imgs.images
 
   await connectDB()
   // Must be one of the admin's projects, or Others (stored with the admin's spelling)

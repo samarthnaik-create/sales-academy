@@ -5,6 +5,7 @@ import { MessagesSquare, Pencil, Search, Send, Trash2 } from 'lucide-react'
 import type { QnaItem } from '@/lib/qna'
 import { QNA_MAX_TEXT, projectOptions } from '@/lib/qna'
 import { QuestionCard } from '@/components/qna/question-card'
+import { QnaThread } from '@/components/qna/qna-thread'
 
 type Tab = 'waiting' | 'answered'
 
@@ -63,7 +64,11 @@ function ReplyForm({ q, onDone, onCancel }: { q: QnaItem; onDone: () => void; on
 export function QnaAdmin({ items, projects }: { items: QnaItem[]; projects: string[] }) {
   const router = useRouter()
   const waiting = items.filter(q => !q.answer)
-  const answered = items.filter(q => q.answer).sort((a, b) => (b.answeredAt ?? '').localeCompare(a.answeredAt ?? ''))
+  // Answered: threads with new replies first, then latest answers
+  const hasNew = (q: QnaItem) => q.replies.some(r => r.isNew)
+  const answered = items.filter(q => q.answer).sort((a, b) =>
+    Number(hasNew(b)) - Number(hasNew(a)) || (b.answeredAt ?? '').localeCompare(a.answeredAt ?? ''))
+  const newReplies = items.reduce((n, q) => n + q.replies.filter(r => r.isNew).length, 0)
   const [tab, setTab] = useState<Tab>(waiting.length ? 'waiting' : 'answered')
   const [editing, setEditing] = useState<string | null>(null)
   const [search, setSearch] = useState('')
@@ -95,6 +100,7 @@ export function QnaAdmin({ items, projects }: { items: QnaItem[]; projects: stri
             >
               {label}
               <span className={`ml-1.5 rounded-full px-1.5 text-xs ${v === 'waiting' && n > 0 ? 'bg-red-800 text-white' : 'bg-zinc-200 text-zinc-600'}`}>{n}</span>
+              {v === 'answered' && newReplies > 0 && <span className="ml-1.5 rounded-full bg-amber-500 px-1.5 text-xs text-white">{newReplies} new {newReplies === 1 ? 'reply' : 'replies'}</span>}
             </button>
           ))}
         </div>
@@ -135,6 +141,7 @@ export function QnaAdmin({ items, projects }: { items: QnaItem[]; projects: stri
             >
               {!q.answer && <ReplyForm q={q} onDone={done} />}
               {q.answer && editing === q.id && <ReplyForm q={q} onDone={done} onCancel={() => setEditing(null)} />}
+              {q.answer && <QnaThread q={q} adminView />}
             </QuestionCard>
           ))}
         </div>

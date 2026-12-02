@@ -6,7 +6,7 @@ import { Progress } from '@/models/Progress'
 import { QuizAttempt } from '@/models/QuizAttempt'
 import { Note } from '@/models/Note'
 import { EmailLog } from '@/models/EmailLog'
-import { Question, QuestionImage } from '@/models/Question'
+import { Question, QuestionImage, QuestionReply } from '@/models/Question'
 import { RecordingListen } from '@/models/Recording'
 import { isId, parseEmployeeFields } from '@/lib/validate'
 
@@ -48,6 +48,6 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
   // Q&A: answered public questions stay (they help everyone, shown as "Former employee");
   // unanswered and private ones go
   const gone = (await Question.find({ userId: id, $or: [{ answer: { $in: [null, ''] } }, { isPrivate: true }] }, { _id: 1 }).lean()).map(q => q._id)
-  if (gone.length) await Promise.all([Question.deleteMany({ _id: { $in: gone } }), QuestionImage.deleteMany({ questionId: { $in: gone } })])
+  if (gone.length) await Promise.all([Question.deleteMany({ _id: { $in: gone } }), QuestionImage.deleteMany({ questionId: { $in: gone } }), QuestionReply.deleteMany({ questionId: { $in: gone } })])
   return NextResponse.json({ ok: true })
 }

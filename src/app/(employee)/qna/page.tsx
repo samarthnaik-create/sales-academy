@@ -6,6 +6,7 @@ import { Question } from '@/models/Question'
 import { User } from '@/models/User'
 import { Project } from '@/models/Project'
 import { visibleTo, type QnaItem } from '@/lib/qna'
+import { loadReplies } from '@/lib/qna-server'
 import { QnaBoard } from '@/components/employee/qna-board'
 
 export default async function QnaPage() {
@@ -21,6 +22,8 @@ export default async function QnaPage() {
     (await User.find({ _id: { $in: askerIds } }, { name: 1 }).lean()).map(u => [String(u._id), u.name as string]),
   )
 
+  const replies = await loadReplies(docs.filter(d => d.answer).map(d => d._id), { id: user.id, isAdmin: false })
+
   const items: QnaItem[] = docs.map(d => {
     const mine = String(d.userId) === user.id
     return {
@@ -35,6 +38,7 @@ export default async function QnaPage() {
       answeredAt: d.answeredAt ? d.answeredAt.toISOString() : null,
       isPrivate: !!d.isPrivate,
       createdAt: d.createdAt.toISOString(),
+      replies: replies[String(d._id)] ?? [],
     }
   })
 
