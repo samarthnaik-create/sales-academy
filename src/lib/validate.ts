@@ -35,9 +35,13 @@ export function parseDayNumber(v: unknown): number | null {
 export function parseEmployeeFields(body: Record<string, unknown>):
   { ok: true; name: string; username: string; email: string } | { ok: false; error: string } {
   const name = str(body.name, 100)
-  const username = str(body.username, 100)?.toLowerCase().replace(/\s+/g, ' ')
+  // Keep capitals as typed; usernames are still matched ignoring case (see CASE_INSENSITIVE)
+  const username = str(body.username, 100)?.replace(/\s+/g, ' ')
   const email = str(body.email, 200)?.toLowerCase()
   if (!name || !username) return { ok: false, error: 'Name and username are required' }
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'Email address looks wrong' }
-  return { ok: true, name, username, email: email || (username.includes('@') ? username : `${username}@noemail.local`) }
+  return { ok: true, name, username, email: email || (username.includes('@') ? username.toLowerCase() : `${username.toLowerCase()}@noemail.local`) }
 }
+
+// MongoDB collation for comparing usernames/emails without caring about capital letters
+export const CASE_INSENSITIVE = { locale: 'en', strength: 2 } as const

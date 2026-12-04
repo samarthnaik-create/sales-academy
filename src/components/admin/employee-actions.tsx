@@ -109,7 +109,7 @@ export function EmployeeActions({ mode, employeeId, employeeName }: Props) {
                     <input
                       type={f.key === 'password' && showPassword ? 'text' : f.type}
                       value={(form as Record<string, string>)[f.key]}
-                      onChange={e => setField(f.key, f.key === 'username' ? e.target.value.toLowerCase() : e.target.value)}
+                      onChange={e => setField(f.key, e.target.value)}
                       placeholder={f.placeholder}
                       required={f.key !== 'email'}
                       // Stop the browser filling in (or saving over) the admin's own login
@@ -120,6 +120,7 @@ export function EmployeeActions({ mode, employeeId, employeeName }: Props) {
                     />
                     {f.key === 'password' && <PasswordToggle shown={showPassword} onToggle={() => setShowPassword(v => !v)} />}
                     </div>
+                    {f.key === 'username' && <p className="mt-1 text-xs text-zinc-400">Capitals are kept as typed. Logging in ignores capitals.</p>}
                   </div>
                 ))}
                 <div>

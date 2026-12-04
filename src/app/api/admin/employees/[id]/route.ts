@@ -8,7 +8,7 @@ import { Note } from '@/models/Note'
 import { EmailLog } from '@/models/EmailLog'
 import { Question, QuestionImage, QuestionReply } from '@/models/Question'
 import { RecordingListen } from '@/models/Recording'
-import { isId, parseEmployeeFields } from '@/lib/validate'
+import { isId, parseEmployeeFields, CASE_INSENSITIVE } from '@/lib/validate'
 
 // Edit an employee's name, username or email
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -21,9 +21,9 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
   await connectDB()
   if (!(await User.exists({ _id: id }))) return NextResponse.json({ error: 'Employee not found' }, { status: 404 })
-  const taken = await User.findOne({ _id: { $ne: id }, $or: [{ username }, { email }] }, { username: 1 }).lean()
+  const taken = await User.findOne({ _id: { $ne: id }, $or: [{ username }, { email }] }, { username: 1 }).collation(CASE_INSENSITIVE).lean()
   if (taken) {
-    return NextResponse.json({ error: taken.username === username ? 'That username is already used by someone else' : 'That email is already used by someone else' }, { status: 409 })
+    return NextResponse.json({ error: taken.username.toLowerCase() === username.toLowerCase() ? 'That username is already used by someone else' : 'That email is already used by someone else' }, { status: 409 })
   }
   await User.updateOne({ _id: id }, { $set: { name, username, email } })
   return NextResponse.json({ ok: true, name, username, email })

@@ -1,4 +1,5 @@
 import { cache } from 'react'
+import { CASE_INSENSITIVE } from '@/lib/validate'
 import { NextAuthOptions, getServerSession } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import bcrypt from 'bcryptjs'
@@ -27,7 +28,9 @@ export const authOptions: NextAuthOptions = {
         await connectDB()
         const id = identifier.trim().toLowerCase().replace(/\s+/g, ' ')
         // Usernames may themselves be email addresses, so an @ checks both
-        const user = await User.findOne(id.includes('@') ? { $or: [{ email: id }, { username: id }] } : { username: id }).lean()
+        // Capitals don't matter: "Ravi.Kumar" and "ravi.kumar" are the same login
+        const user = await User.findOne(id.includes('@') ? { $or: [{ email: id }, { username: id }] } : { username: id })
+          .collation(CASE_INSENSITIVE).lean()
         if (!user) return null
 
         // Too many wrong passwords: lock the account for a while (stops password guessing)

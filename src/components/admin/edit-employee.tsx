@@ -40,7 +40,7 @@ export function EditEmployee({ employee }: Props) {
     router.refresh()
   }
 
-  const loginChanged = form.username.trim().toLowerCase() !== employee.username
+  const loginChanged = form.username.trim().toLowerCase() !== employee.username.toLowerCase()
     || (form.email.trim().toLowerCase() || '') !== realEmail(employee.email)
 
   return (
@@ -68,7 +68,7 @@ export function EditEmployee({ employee }: Props) {
               </div>
               <div>
                 <label className="block text-sm font-medium text-zinc-700 mb-1.5">Username</label>
-                <input value={form.username} onChange={e => setForm(f => ({ ...f, username: e.target.value.toLowerCase() }))} required className={inputClass} />
+                <input value={form.username} onChange={e => setForm(f => ({ ...f, username: e.target.value }))} required className={inputClass} />
               </div>
               <div>
                 <label className="block text-sm font-medium text-zinc-700 mb-1.5">Email (optional)</label>

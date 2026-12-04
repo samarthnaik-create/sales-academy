@@ -5,7 +5,7 @@ import { connectDB } from '@/lib/mongoose'
 import { User } from '@/models/User'
 import { Course } from '@/models/Course'
 import { Progress } from '@/models/Progress'
-import { parseEmployeeFields } from '@/lib/validate'
+import { parseEmployeeFields, CASE_INSENSITIVE } from '@/lib/validate'
 
 export async function POST(req: NextRequest) {
   try { await requireAdmin() } catch { return NextResponse.json({ error: 'Forbidden' }, { status: 403 }) }
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
 
   await connectDB()
 
-  const existing = await User.findOne({ $or: [{ email: resolvedEmail }, { username: resolvedUsername }] }).lean()
+  const existing = await User.findOne({ $or: [{ email: resolvedEmail }, { username: resolvedUsername }] }).collation(CASE_INSENSITIVE).lean()
   if (existing) return NextResponse.json({ error: 'An account with this username or email already exists' }, { status: 409 })
 
   const hashed = await bcrypt.hash(password, 12)
