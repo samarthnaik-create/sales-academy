@@ -4,7 +4,7 @@ import { connectDB } from '@/lib/mongoose'
 import { Course } from '@/models/Course'
 import { clampQuestionCount } from '@/lib/quiz-config'
 import { Quiz } from '@/models/Quiz'
-import { GoogleGenerativeAI } from '@google/generative-ai'
+import { generateText } from '@/lib/gemini'
 import mongoose from 'mongoose'
 import { startAttempt } from '@/lib/quiz-attempt'
 import { shuffle } from '@/lib/shuffle'
@@ -87,11 +87,7 @@ export async function POST(req: NextRequest) {
   const apiKey = process.env.GEMINI_API_KEY
   if (!apiKey) return NextResponse.json({ error: 'AI not configured' }, { status: 500 })
 
-  const genAI = new GoogleGenerativeAI(apiKey)
-  const model = genAI.getGenerativeModel({
-    model: 'gemini-2.5-flash',
-    generationConfig: { responseMimeType: 'application/json' },
-  })
+  const deadline = Date.now() + 50_000 // inside maxDuration
 
   // Extract plain text — handles both flat [{title,html}] and hierarchical [{title,modules:[...]}]
   let plainContent = ''
@@ -147,8 +143,8 @@ Strict rules:
   try {
     const valid: ValidQuestion[] = []
     for (let attempt = 0; attempt < 3 && valid.length < needed; attempt++) {
-      const result = await model.generateContent(buildPrompt(needed - valid.length, valid.map(q => q.question)))
-      const text = result.response.text().trim().replace(/```json\n?/g, '').replace(/```\n?/g, '').trim()
+      const reply = await generateText(buildPrompt(needed - valid.length, valid.map(q => q.question)), { apiKey, deadline, tryMs: 20_000, json: true })
+      const text = reply.trim().replace(/```json\n?/g, '').replace(/```\n?/g, '').trim()
       let raw: unknown
       try { raw = JSON.parse(text).questions } catch { continue }
       if (!Array.isArray(raw)) continue

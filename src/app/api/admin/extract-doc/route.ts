@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/auth'
-import { GoogleGenerativeAI } from '@google/generative-ai'
+import { generateText } from '@/lib/gemini'
 import mammoth from 'mammoth'
 
 export const maxDuration = 60
@@ -28,9 +28,6 @@ export async function POST(req: NextRequest) {
   const apiKey = process.env.GEMINI_API_KEY
   if (!apiKey) return NextResponse.json({ error: 'AI not configured' }, { status: 500 })
 
-  const genAI = new GoogleGenerativeAI(apiKey)
-  const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' })
-
   const prompt = `You are a training content designer. Take the raw sales training document below and restructure it into clear learning modules (pages) that a sales employee reads one at a time.
 
 RAW DOCUMENT:
@@ -57,8 +54,9 @@ Return ONLY this JSON (no markdown, no code blocks):
 }`
 
   try {
-    const result = await model.generateContent(prompt)
-    const raw = result.response.text().trim().replace(/```json\n?/g, '').replace(/```\n?/g, '').trim()
+    // Long documents take a while to rewrite, so allow more time per try
+    const reply = await generateText(prompt, { apiKey, deadline: Date.now() + 50_000, tryMs: 35_000, json: true })
+    const raw = reply.trim().replace(/```json\n?/g, '').replace(/```\n?/g, '').trim()
     const parsed = JSON.parse(raw)
     const modules = parsed.modules as Array<{ title: string; html: string }>
     if (!Array.isArray(modules) || !modules.length) throw new Error('Invalid response')
