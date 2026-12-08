@@ -28,7 +28,7 @@ export async function loadReplies(questionIds: (string | mongoose.Types.ObjectId
   const byQuestion: Record<string, ReplyItem[]> = {}
   for (const d of docs) {
     const mine = String(d.userId) === viewer.id
-    const realName = names[String(d.userId)] ?? 'Former employee'
+    const realName = names[String(d.userId)] ?? 'Ex-employee'
     const author = d.byAdmin
       ? (viewer.isAdmin ? realName : 'Admin')
       : mine ? 'You'

@@ -35,7 +35,7 @@ export default async function AdminQnaPage() {
     text: d.text,
     project: d.project || 'Others',
     images: (d.images ?? []).map(String),
-    asker: names[String(d.userId)] ?? 'Removed employee',
+    asker: names[String(d.userId)] ?? 'Ex-employee',
     mine: false,
     anonymous: !!d.anonymous,
     answer: d.answer || null,

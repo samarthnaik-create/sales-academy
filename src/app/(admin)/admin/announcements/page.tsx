@@ -25,7 +25,7 @@ export default async function AnnouncementsPage() {
     createdAt: a.createdAt,
     emailedCount: a.emailedCount ?? null,
     // Names it was sent to; null = everyone
-    audience: a.audience?.length ? a.audience.map((id: unknown) => nameById[String(id)] ?? 'Removed employee') : null,
+    audience: a.audience?.length ? a.audience.map((id: unknown) => nameById[String(id)] ?? 'Ex-employee') : null,
   }))
   return (
     <div className="space-y-6">

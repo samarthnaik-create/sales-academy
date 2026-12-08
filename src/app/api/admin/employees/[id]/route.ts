@@ -45,7 +45,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
     EmailLog.deleteMany({ userId: id }),
     RecordingListen.deleteMany({ userId: id }),
   ])
-  // Q&A: answered public questions stay (they help everyone, shown as "Former employee");
+  // Q&A: answered public questions stay (they help everyone, shown as "Ex-employee");
   // unanswered and private ones go
   const gone = (await Question.find({ userId: id, $or: [{ answer: { $in: [null, ''] } }, { isPrivate: true }] }, { _id: 1 }).lean()).map(q => q._id)
   if (gone.length) await Promise.all([Question.deleteMany({ _id: { $in: gone } }), QuestionImage.deleteMany({ questionId: { $in: gone } }), QuestionReply.deleteMany({ questionId: { $in: gone } })])

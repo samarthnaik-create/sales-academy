@@ -31,7 +31,7 @@ export default async function QnaPage() {
       text: d.text,
       project: d.project || 'Others',
       images: (d.images ?? []).map(String),
-      asker: mine ? 'You' : d.anonymous ? 'An employee' : names[String(d.userId)] ?? 'Former employee',
+      asker: mine ? 'You' : d.anonymous ? 'An employee' : names[String(d.userId)] ?? 'Ex-employee',
       mine,
       anonymous: !!d.anonymous,
       answer: d.answer || null,
