@@ -53,8 +53,8 @@ export function EditEmployee({ employee }: Props) {
       </button>
 
       {open && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl w-full max-w-md p-6 shadow-xl">
+        <div className="fixed inset-0 bg-black/40 flex overflow-y-auto z-50 p-4">
+          <div className="m-auto bg-white rounded-2xl w-full max-w-md p-6 shadow-xl">
             <div className="flex items-center justify-between mb-5">
               <h2 className="font-bold text-zinc-900">Edit Employee</h2>
               <button onClick={() => setOpen(false)} aria-label="Close" className="text-zinc-400 hover:text-zinc-600 transition-colors">

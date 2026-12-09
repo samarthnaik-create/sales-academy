@@ -320,8 +320,8 @@ export function QuizEngine({ course, questions, progress, hasNextDay, skipIntro,
     <div className="max-w-2xl mx-auto">
       {/* Tab-switch warning overlay */}
       {showWarning && violations < MAX_VIOLATIONS && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl border-2 border-amber-400 shadow-2xl p-7 max-w-sm mx-4 text-center">
+        <div className="fixed inset-0 z-50 flex overflow-y-auto bg-black/60 p-4 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl border-2 border-amber-400 shadow-2xl p-7 max-w-sm m-auto text-center">
             <div className="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <AlertTriangle className="h-7 w-7 text-amber-600" />
             </div>
@@ -351,8 +351,8 @@ export function QuizEngine({ course, questions, progress, hasNextDay, skipIntro,
 
       {/* Auto-submit overlay */}
       {showWarning && violations >= MAX_VIOLATIONS && state === 'submitting' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl border-2 border-red-400 shadow-2xl p-7 max-w-sm mx-4 text-center">
+        <div className="fixed inset-0 z-50 flex overflow-y-auto bg-black/70 p-4 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl border-2 border-red-400 shadow-2xl p-7 max-w-sm m-auto text-center">
             <div className="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <ShieldAlert className="h-7 w-7 text-red-600" />
             </div>
@@ -369,8 +369,8 @@ export function QuizEngine({ course, questions, progress, hasNextDay, skipIntro,
 
       {/* Submit with unanswered questions / leave the quiz */}
       {confirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl border-2 border-amber-400 shadow-2xl p-7 max-w-sm mx-4 text-center">
+        <div className="fixed inset-0 z-50 flex overflow-y-auto bg-black/60 p-4 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl border-2 border-amber-400 shadow-2xl p-7 max-w-sm m-auto text-center">
             <div className="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <AlertTriangle className="h-7 w-7 text-amber-600" />
             </div>

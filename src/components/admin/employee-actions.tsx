@@ -84,8 +84,8 @@ export function EmployeeActions({ mode, employeeId, employeeName }: Props) {
 
       {open && (
         // text-zinc-900: the "Add" button lives in the white-text header band; don't inherit that
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4 text-left text-zinc-900">
-          <div className="bg-white rounded-2xl w-full max-w-md p-6 shadow-xl">
+        <div className="fixed inset-0 bg-black/40 flex overflow-y-auto z-50 p-4 text-left text-zinc-900">
+          <div className="m-auto bg-white rounded-2xl w-full max-w-md p-6 shadow-xl">
             <div className="flex items-center justify-between mb-5">
               <h2 className="font-bold text-zinc-900">
                 {mode === 'add' ? 'Add New Employee' : `Reset Password — ${employeeName}`}
